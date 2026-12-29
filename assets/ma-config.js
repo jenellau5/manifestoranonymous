@@ -3,10 +3,11 @@ window.MA_SITE_CONFIG = Object.freeze({
   profilePayhip: "https://payhip.com/b/Hwgs5",
   channelsPayhip: "https://payhip.com/b/6kvnu",
   musicPayhip: "https://payhip.com/b/eGAgT",
-  chartDropPayhip: "https://payhip.com/b/ky9wG",
+  voiceNotePayhip: "https://payhip.com/b/ky9wG",
   songCoderUrl: "https://learn-gates-through-music.jenellau.chatgpt.site/",
   anonymousForm: "https://tr.ee/r3r4PB5Pyh",
-  playgroundPrice: "$97"
+  playgroundPrice: "$97",
+  goatcounter: "" // [CONFIRM] GoatCounter site code. Counting stays off while this is empty.
 });
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,58 @@
+/* Simplified homepage, voice note, FAQ and policy pages. Loads after style.css. */
+.simple-page a:not(.btn):not(.brand):focus-visible, .simple-page .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.simple-page .section { padding: clamp(36px, 6vw, 72px) 0; }
+.simple-page h2 { margin: 12px 0 0; font-size: clamp(32px, 4.6vw, 54px); line-height: 1; letter-spacing: -.05em; }
+.simple-page .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; letter-spacing: .1em; font-size: 14px; text-align: center; text-decoration: none; }
+.text-link { display: inline-block; padding: 12px 0; color: var(--text); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--green); }
+.text-link:hover { color: var(--green); }
+.lead { max-width: 680px; margin: 18px 0 0; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.simple-hero .hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 48px); }
+.simple-hero h1 { margin-top: 0; }
+.simple-hero .btn { margin-top: 28px; }
+.simple-hero .text-link { margin-top: 8px; }
+.fit-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.fit-list li { padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .035); font-size: 17px; line-height: 1.55; }
+.fit-list .fit-no { color: var(--muted); background: none; }
+.room-list { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.room-list li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .035); }
+.room-list img { width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+.room-list h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.room-list p { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.also-included { margin: 28px 0 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.also-included strong { color: var(--text); }
+.price-block { margin-top: 28px; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line-strong); border-radius: 28px; background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03)); }
+.price-line { margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.03em; }
+.price-block .btn { margin-top: 22px; }
+.price-fine { margin: 14px 0 0; color: var(--text); font-size: 15px; line-height: 1.6; }
+.price-block .text-link { margin-top: 4px; }
+.quote-slot[hidden] { display: none; }
+.plain-list { margin: 20px 0 0; padding: 0 0 0 22px; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.plain-list li { margin-bottom: 10px; }
+.plain-list li::marker { color: var(--green); font-weight: 700; }
+.plain-list a, .prose a:not(.btn), .lead a { color: var(--green); text-underline-offset: 3px; text-decoration: underline; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); }
+.prose > * { max-width: 760px; }
+.prose h1, .voice-hero h1 { margin: 0; font-size: clamp(42px, 7vw, 76px); }
+.prose h2 { margin: 40px 0 0; font-size: 26px; line-height: 1.15; letter-spacing: -.03em; }
+.prose p, .prose li { color: var(--muted); font-size: 17px; line-height: 1.7; }
+.prose strong { color: var(--text); }
+.voice-hero h1 { max-width: 980px; }
+.simple-page main .section + .section { border-top: 1px solid var(--line); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-links a { padding: 10px 0; color: var(--muted); font-size: 14px; text-decoration: none; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--green); }
+.guide-archetype-link { margin-top: 10px; }
+@media (max-width: 800px) {
+  .fit-list, .two-col { grid-template-columns: 1fr; }
+  .simple-hero .hero-image-box img { height: 200px; width: 100%; object-fit: cover; object-position: center 28%; }
+  .simple-page .btn { width: 100%; }
+}
+.simple-hero .hero-muted { display: inline-block; white-space: nowrap; }
+#archetypes h1 { margin: 12px 0 18px; font-size: clamp(40px, 6vw, 68px); }
+@media (min-width: 801px) {
+  .simple-hero .hero-visual-card { height: 100%; }
+  .simple-hero .hero-image-box, .simple-hero .hero-image-box img { height: 100%; }
+  .simple-hero .hero-image-box { position: relative; min-height: 420px; }
+  .simple-hero .hero-image-box img { position: absolute; inset: 0; width: 100%; max-height: none; object-fit: cover; }
+}
+.mobile-nav.open { background: #0a0c0f; }
