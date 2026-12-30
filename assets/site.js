@@ -49,16 +49,10 @@
     for (const [k, v] of f) if (!['consent', 'adult', 'website'].includes(k) && v) k === 'differs' ? (answers.differs ||= []).push(v) : answers[k] = v;
     button.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
     try {
-      const r = await api('design', { answers, consent: f.has('consent'), adult: f.has('adult'), website: f.get('website') });
-      document.getElementById('design-code').textContent = r.code; design.hidden = true;
+      await api('design', { answers, consent: f.has('consent'), adult: f.has('adult'), website: f.get('website') });
+      design.hidden = true;
       const done = document.getElementById('design-done'); done.hidden = false; done.focus();
     } catch (err) { button.disabled = false; status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
-  });
-  const withdraw = document.getElementById('withdraw-form');
-  if (withdraw) withdraw.addEventListener('submit', async e => {
-    e.preventDefault(); const status = document.getElementById('withdraw-status');
-    try { await api('design/withdraw', { code: new FormData(withdraw).get('code') }); withdraw.reset(); status.textContent = 'Your answers are deleted.'; status.className = 'form-status is-done'; }
-    catch (err) { status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
   });
 
   // ---------- take me off a waitlist ----------
