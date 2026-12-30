@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Manifestor Voice Note: One Question | Manifestor Anonymous</title>
+  <title>Manifestor Voice Notes: One Question | Manifestor Anonymous</title>
   <meta name="description" content="Bring one question. Get a private 8-12 minute voice note on what your Human Design chart says about it.">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link rel="canonical" href="https://www.manifestoranonymous.com/voice-note.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Manifestor Anonymous">
-  <meta property="og:title" content="Manifestor Voice Note: One Question | Manifestor Anonymous">
+  <meta property="og:title" content="Manifestor Voice Notes: One Question | Manifestor Anonymous">
   <meta property="og:description" content="Bring one question. Get a private 8-12 minute voice note on what your Human Design chart says about it.">
   <meta property="og:image" content="https://www.manifestoranonymous.com/images/hero-manifestor.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,18 +26,20 @@
         <div class="brand-copy"><strong>Manifestor Anonymous</strong><small>Built for the 8–9%.</small></div>
       </a>
       <nav class="top-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="start.html">Free Field Guide</a>
-        <a href="voice-note.html" aria-current="page">Manifestor Voice Note</a>
-        <a href="https://play.manifestoranonymous.com/">Sign In</a>
+        <a href="start.html">Start Here</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="voice-note.html" aria-current="page">Voice Notes</a>
+        <a href="inform-your-design.html">Inform Your Design</a>
+        <a href="about.html">About</a>
       </nav>
       <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav"
         aria-label="Open navigation menu"><span>Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
       <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-        <a href="index.html">Home</a>
-        <a href="start.html">Free Field Guide</a>
-        <a href="voice-note.html" aria-current="page">Manifestor Voice Note</a>
-        <a href="https://play.manifestoranonymous.com/">Sign In</a>
+        <a href="start.html">Start Here</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="voice-note.html" aria-current="page">Voice Notes</a>
+        <a href="inform-your-design.html">Inform Your Design</a>
+        <a href="about.html">About</a>
       </nav>
     </div>
   </header>
@@ -45,7 +47,7 @@
   <main>
     <section class="hero">
       <div class="container voice-hero">
-        <h1>Manifestor Voice Note: <span class="hero-muted">One Question</span></h1>
+        <h1>Manifestor Voice Notes: <span class="hero-muted">One Question</span></h1>
         <p class="lead">Sometimes you don't need another 90-minute reading. Bring me one question. I'll record an 8-12 minute voice note on what your Human Design chart says about it.</p>
         <p class="lead">I'm Jenell, the Manifestor who created Manifestor Anonymous. I read what you send and record it myself.</p>
       </div>
@@ -77,10 +79,17 @@
     <section class="section">
       <div class="container">
         <div class="price-block" id="price">
-          <p class="price-line">$57, one question, one private voice note.</p>
-          <a class="btn btn-primary" href="https://payhip.com/b/ky9wG" data-ma-link="voiceNotePayhip" target="_blank" rel="noopener noreferrer" data-track="checkout-start-voice-note">Get your voice note, $57</a>
-          <p class="price-fine">All sales are final. No refunds, except where the law requires.</p>
-          <p class="price-fine">For personal reflection only. Not medical, financial, or legal advice.</p>
+          <div data-voice="open">
+            <p class="price-line">$57, one question, one private voice note.</p>
+            <a class="btn btn-primary" href="https://payhip.com/b/ky9wG" data-ma-link="voiceNotePayhip" target="_blank" rel="noopener noreferrer" data-track="checkout-start-voice-note">Get your voice note, $57</a>
+            <p class="price-fine">All sales are final. No refunds, except where the law requires.</p>
+          </div>
+          <div data-voice="closed" hidden>
+            <p class="price-line">All the spots are taken right now.</p>
+            <p class="price-fine">I only take as many as I can answer well. Join the list and I'll email you when I open more.</p>
+            <div data-waitlist="voice-notes"></div>
+          </div>
+          <p class="price-fine">No calls, no subscription. This is a Human Design perspective for your own reflection. Not medical, psychological, financial, or legal advice.</p>
         </div>
       </div>
     </section>
@@ -89,12 +98,13 @@
   <footer>
     <div class="container footer-inner">
       <nav class="footer-links" aria-label="Footer">
+        <a href="https://play.manifestoranonymous.com/">Sign In</a>
+        <a href="submissions.html">Anonymous Submissions</a>
         <a href="faq.html">FAQ</a>
         <a href="refund-policy.html">Refund policy</a>
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="https://payhip.com/ManifestorAnonymous/contact" target="_blank" rel="noopener noreferrer">Contact</a>
-        <a href="submissions.html">Anonymous Submissions</a>
         <a href="https://instagram.com/manifestor.anonymous" target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
       <div>© Manifestor Anonymous</div>
@@ -103,6 +113,7 @@
   <script src="assets/experience.js"></script>
   <script src="assets/ma-config.js"></script>
   <script src="assets/track.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 
 </html>

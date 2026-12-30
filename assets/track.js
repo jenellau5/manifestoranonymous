@@ -1,26 +1,16 @@
-// Page views and button clicks through GoatCounter (no cookies).
-// Off until MA_SITE_CONFIG.goatcounter has a site code. Trial starts are recorded in the app itself.
+// Counts page visits and button clicks in our own database. No cookies, no visitor id.
+// Where you came from (like Instagram) is remembered only until the tab closes.
 (() => {
-  const code = window.MA_SITE_CONFIG?.goatcounter;
-  const KEY = 'ma-source';
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  window.MA_API = local ? 'http://localhost:8788' : 'https://play.manifestoranonymous.com';
   const clean = v => String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   let source = '';
   try {
     const fromUrl = clean(new URLSearchParams(location.search).get('utm_source'));
-    if (fromUrl) sessionStorage.setItem(KEY, fromUrl);
-    source = sessionStorage.getItem(KEY) || '';
-  } catch { /* storage blocked: clicks are still counted, without a source */ }
-
-  document.addEventListener('click', e => {
-    const el = e.target.closest?.('[data-track]');
-    if (!el || !window.goatcounter?.count) return;
-    window.goatcounter.count({ path: el.dataset.track + (source ? '-from-' + source : ''), title: el.dataset.track, event: true });
-  });
-
-  if (!code) return;
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
-  s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
-  document.head.append(s);
+    if (fromUrl) sessionStorage.setItem('ma-source', fromUrl);
+    source = sessionStorage.getItem('ma-source') || '';
+  } catch { /* storage blocked: still counted, without a source */ }
+  const count = (kind, name) => fetch(window.MA_API + '/api/public/count', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, name: clean(name), source }) }).catch(() => {});
+  count('view', location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
+  document.addEventListener('click', e => { const el = e.target.closest?.('[data-track]'); if (el) count('click', el.dataset.track); });
 })();
