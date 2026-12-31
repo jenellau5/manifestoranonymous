@@ -132,3 +132,24 @@
 .simple-page .case-intro h1.page-title { font-size: clamp(40px, 5.4vw, 68px); }
 @media (max-width: 800px) { .hero .case-intro img { order: -1; aspect-ratio: 2 / 1; object-fit: cover; } }
 .plain-list strong { color: var(--text); }
+
+/* 2027 quiz */
+#quiz { max-width: 760px; scroll-margin-top: 100px; }
+#quiz h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.1; outline: none; }
+.quiz-answers { display: grid; gap: 12px; margin-top: 26px; }
+.quiz-answer { min-height: 60px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 18px; background: #101216; color: var(--text); font: inherit; font-size: 17px; line-height: 1.45; text-align: left; cursor: pointer; }
+.quiz-answer:hover:enabled { border-color: var(--green); }
+.quiz-answer:focus-visible, .quiz-again:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.quiz-answer:disabled { color: var(--muted); cursor: default; }
+.quiz-answer.is-right { border-color: var(--green); color: var(--text); font-weight: 700; }
+.quiz-answer.is-picked { color: var(--muted); text-decoration: line-through; }
+.quiz-why p { margin: 20px 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.quiz-why strong, #quiz .lead strong { color: var(--text); }
+.quiz-result { padding: clamp(26px, 5vw, 48px); border: 1px solid var(--line-strong); border-radius: 28px; background: #101216; }
+#quiz .quiz-result h2 { margin: 0; font-size: clamp(44px, 9vw, 84px); line-height: .95; }
+.quiz-result p:not(.status-tag) { margin: 16px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.quiz-result .quiz-line { color: var(--text) !important; font-size: 22px !important; font-weight: 700; }
+.quiz-result .quiz-score { padding-top: 16px; border-top: 1px solid var(--line); }
+.quiz-result strong { color: var(--text); }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.quiz-again { border: 0; background: none; font: inherit; cursor: pointer; }
