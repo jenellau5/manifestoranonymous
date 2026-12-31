@@ -27,7 +27,7 @@
   });
 
   // ---------- what's open ----------
-  // data-exp + data-when="status status" shows a block only in those states. The page is written for "waitlist open", so it still makes sense if this can't load.
+  // data-exp + data-when="status status" shows a block only in those states. The page is written for "Inform the Universe is open", so it still makes sense if this can't load.
   const LABEL = { coming_soon: 'Coming soon', waitlist_open: 'Waitlist open', early_access: 'Early access', registration_open: 'Open now', registration_closed: 'Registration closed', archived: 'Archived' };
   const day = v => new Date(v).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   if (document.querySelector('[data-exp],[data-voice]')) api('status').then(s => {
