@@ -131,3 +131,4 @@
 .case-intro .btn { margin-top: 24px; }
 .simple-page .case-intro h1.page-title { font-size: clamp(40px, 5.4vw, 68px); }
 @media (max-width: 800px) { .hero .case-intro img { order: -1; aspect-ratio: 2 / 1; object-fit: cover; } }
+.plain-list strong { color: var(--text); }
