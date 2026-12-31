@@ -5,17 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Manifestor Case Files | Manifestor Anonymous</title>
-  <meta name="description" content="Real charts and real answers from Manifestors, so I can look for patterns. Add yours. Free, and you can skip anything.">
+  <meta name="description" content="Real charts and real answers from Manifestors, so I can look for patterns. Add yours with your birth details or your chart.">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link rel="canonical" href="https://www.manifestoranonymous.com/manifestor-case-files.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Manifestor Anonymous">
   <meta property="og:title" content="Manifestor Case Files | Manifestor Anonymous">
-  <meta property="og:description" content="Real charts and real answers from Manifestors, so I can look for patterns. Add yours. Free, and you can skip anything.">
+  <meta property="og:description" content="Real charts and real answers from Manifestors, so I can look for patterns. Add yours with your birth details or your chart.">
   <meta property="og:image" content="https://www.manifestoranonymous.com/images/hero-manifestor.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=2027-8">
-  <link rel="stylesheet" href="assets/ma-simple.css?v=2027-8">
+  <link rel="stylesheet" href="assets/style.css?v=2027-9">
+  <link rel="stylesheet" href="assets/ma-simple.css?v=2027-9">
 </head>
 
 <body class="experience-site free-site simple-page">
@@ -50,7 +50,7 @@
         <div>
         <h1 class="page-title">Manifestor Case Files. <span class="hero-muted">What are we really like?</span></h1>
         <p class="lead">I'm digging into Manifestor charts to find the patterns. Do Emotional Manifestors really wait? Do 1/3s get angrier than 5/2s? I need real charts and real answers to find out, so add yours.</p>
-        <p class="lead">It's free. Open the files that fit you and skip anything you don't want to answer.</p>
+        <p class="lead">Open the files that fit you and skip any question you don't want to answer. Then give me your birth details or your chart.</p>
         </div>
         <img src="images/thumbs/card-discover.jpg" alt="An open drawer of case files" width="640" height="480">
       </div>
@@ -259,34 +259,25 @@
       <section class="section">
         <div class="container">
           <h2>Your chart</h2>
-          <p class="lead">This is how I find the patterns, so fill in what you know. I don't need your birth date, time or place.</p>
+          <p class="lead">This is how I find the patterns. Pick whichever is easier for you.</p>
           <div class="design-form">
-          <!-- chart -->
-            <div class="field"><label for="q-chart.type">Are you a Manifestor?</label>
-              <select id="q-chart.type" name="chart.type"><option value="">Skip this one</option><option value="manifestor">Yes</option><option value="not_sure">I'm not sure</option><option value="other">No, another type</option></select></div>
-            <div class="field"><label for="q-chart.authority">Authority</label>
-              <select id="q-chart.authority" name="chart.authority"><option value="">Skip this one</option><option value="emotional">Emotional</option><option value="splenic">Splenic</option><option value="ego">Ego</option><option value="not_sure">I don't know</option></select></div>
-            <div class="field"><label for="q-chart.profile">Profile</label>
-              <select id="q-chart.profile" name="chart.profile"><option value="">Skip this one</option><option value="1/3">1/3</option><option value="1/4">1/4</option><option value="2/4">2/4</option><option value="2/5">2/5</option><option value="3/5">3/5</option><option value="3/6">3/6</option><option value="4/6">4/6</option><option value="4/1">4/1</option><option value="5/1">5/1</option><option value="5/2">5/2</option><option value="6/2">6/2</option><option value="6/3">6/3</option><option value="not_sure">I don't know</option></select></div>
-            <div class="field"><label for="q-chart.definition">Definition</label>
-              <select id="q-chart.definition" name="chart.definition"><option value="">Skip this one</option><option value="single">Single</option><option value="split">Split</option><option value="triple_split">Triple split</option><option value="not_sure">I don't know</option></select></div>
-            <fieldset class="field checks" data-any="chart.centers"><legend>Which Centers are defined (colored in)? Pick any.</legend>
-              <label><input type="checkbox" name="chart.centers" value="head"> Head</label>
-              <label><input type="checkbox" name="chart.centers" value="ajna"> Ajna</label>
-              <label><input type="checkbox" name="chart.centers" value="throat"> Throat</label>
-              <label><input type="checkbox" name="chart.centers" value="g"> G / Identity</label>
-              <label><input type="checkbox" name="chart.centers" value="heart"> Ego / Heart</label>
-              <label><input type="checkbox" name="chart.centers" value="solar-plexus"> Solar Plexus</label>
-              <label><input type="checkbox" name="chart.centers" value="spleen"> Spleen</label>
-              <label><input type="checkbox" name="chart.centers" value="root"> Root</label>
-            </fieldset>
-          <!-- /chart -->
-            <div class="field"><label for="q-chart.gates">Which gates do you have?</label>
-              <input type="text" id="q-chart.gates" name="chart.gates" maxlength="400" placeholder="12, 21, 45" autocomplete="off">
-              <p class="field-note">They're the numbers marked on your chart. Copy in as many as you can.</p></div>
+            <h3>Give me your birth details</h3>
+            <p class="field-note">I'll pull your chart from these.</p>
+            <div class="field"><label for="birth-date">Birth date</label>
+              <input type="date" id="birth-date" name="birth.date" min="1900-01-01" autocomplete="off"></div>
+            <div class="field"><label for="birth-time">Birth time</label>
+              <input type="time" id="birth-time" name="birth.time" autocomplete="off">
+              <p class="field-note">As exact as you can. A small difference can change your chart.</p>
+              <div class="checks"><label><input type="checkbox" id="birth-unknown" name="birth.unknown" value="yes"> I don't know my birth time</label></div></div>
+            <div class="field"><label for="birth-place">Birth place</label>
+              <input type="text" id="birth-place" name="birth.place" maxlength="120" placeholder="City, state, country" autocomplete="off"></div>
+            <h3>Or upload your chart</h3>
+            <div class="field"><label for="chart-file">Your chart</label>
+              <input type="file" id="chart-file" accept="image/*,application/pdf">
+              <p class="field-note">A screenshot, photo or PDF works. Need one? Get it at <a href="https://www.openhumandesign.com/" target="_blank" rel="noopener noreferrer">Open Human Design ↗</a>. If your name is on it, crop it out first.</p></div>
             <fieldset class="field checks"><legend>Before you send</legend>
-              <label><input type="checkbox" name="consent" required> <span>Yes, keep my chart details and answers for Manifestor Case Files research. They may be combined with other people's and published as group results. Once I send them, they can't be taken back.</span></label>
-              <label><input type="checkbox" name="adult" required> <span>I'm 18 or older.</span></label>
+              <label><input type="checkbox" name="consent" required> <span>Yes, keep my birth details or chart and my answers for Manifestor Case Files research. They may be combined with other people's and published as group results. My birth details, my chart and my own words won't be published.</span></label>
+              <label><input type="checkbox" name="adult" required> <span>I'm 18 or older, and this is my own chart.</span></label>
             </fieldset>
             <div class="form-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
             <button class="btn btn-primary">Send my file</button>
@@ -330,10 +321,10 @@
       <div>© Manifestor Anonymous</div>
     </div>
   </footer>
-  <script src="assets/experience.js?v=2027-8"></script>
-  <script src="assets/ma-config.js?v=2027-8"></script>
-  <script src="assets/track.js?v=2027-8"></script>
-  <script src="assets/site.js?v=2027-8"></script>
+  <script src="assets/experience.js?v=2027-9"></script>
+  <script src="assets/ma-config.js?v=2027-9"></script>
+  <script src="assets/track.js?v=2027-9"></script>
+  <script src="assets/site.js?v=2027-9"></script>
 </body>
 
 </html>

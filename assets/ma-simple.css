@@ -72,7 +72,7 @@
 .signup { max-width: 620px; margin-top: 20px; }
 .signup label { display: block; margin-bottom: 8px; font-weight: 700; }
 .signup-row { display: flex; gap: 10px; }
-.signup input[type=email], .field select, .field input[type=text] { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 18px; background: #0b0d11; color: var(--text); font: inherit; font-size: 16px; }
+.signup input[type=email], .field select, .field input:is([type=text], [type=date], [type=time], [type=file]) { width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 18px; background: #0b0d11; color: var(--text); font: inherit; font-size: 16px; }
 .signup input:focus-visible, .field select:focus-visible, .field input:focus-visible, .checks input:focus-visible, .simple-page .signup .btn { flex: none; margin: 0; }
 .form-trap { position: absolute; left: -9999px; }
 .form-status { margin: 12px 0 0; font-size: 16px; }
@@ -117,6 +117,11 @@
 .simple-page .file-panel h2 { margin: 0 0 28px; font-size: 36px; outline: none; scroll-margin-top: 110px; }
 #files-done { outline: none; }
 .field textarea { display: block; width: 100%; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 18px; background: #0b0d11; color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.field input:is([type=date], [type=time]) { color-scheme: dark; -webkit-appearance: none; appearance: none; }
+.field input[type=file] { padding: 14px 16px; }
+.design-form h3 { margin: 36px 0 8px; font-size: 24px; }
+.design-form h3 + .field { margin-top: 20px; }
+.design-form h3 + .field-note { margin: 0 0 20px; }
 .field-note { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
 @media (max-width: 560px) {
   .file-cards { gap: 12px; }
