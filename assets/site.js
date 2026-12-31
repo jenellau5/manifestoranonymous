@@ -1,4 +1,4 @@
-// Waitlist forms, what's open right now, the Inform Your Design form and the "take me off" page.
+// Waitlist forms, what's open right now, the Manifestor Case Files page and the "take me off" page.
 (() => {
   const api = async (path, body) => {
     const res = await fetch(window.MA_API + '/api/public/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
@@ -41,19 +41,34 @@
     document.querySelectorAll('[data-voice]').forEach(n => { n.hidden = (n.dataset.voice === 'open') !== s.voiceNotes.available; });
   }).catch(() => {});
 
-  // ---------- Inform Your Design ----------
-  const design = document.getElementById('design-form');
-  if (design) design.addEventListener('submit', async e => {
-    e.preventDefault();
-    const f = new FormData(design), status = document.getElementById('design-status'), button = design.querySelector('button'), answers = {};
-    for (const [k, v] of f) if (!['consent', 'adult', 'website'].includes(k) && v) k === 'differs' ? (answers.differs ||= []).push(v) : answers[k] = v;
-    button.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
-    try {
-      await api('design', { answers, consent: f.has('consent'), adult: f.has('adult'), website: f.get('website') });
-      design.hidden = true;
-      const done = document.getElementById('design-done'); done.hidden = false; done.focus();
-    } catch (err) { button.disabled = false; status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
-  });
+  // ---------- Manifestor Case Files ----------
+  const files = document.getElementById('files-form');
+  if (files) {
+    const cards = [...files.querySelectorAll('.file-card')], panel = c => document.getElementById(c.getAttribute('aria-controls'));
+    const answered = p => [...p.querySelectorAll('select, textarea, input')].some(i => i.type === 'checkbox' ? i.checked : i.value.trim());
+    const label = c => { c.querySelector('em').textContent = c.getAttribute('aria-expanded') === 'true' ? 'Open now' : answered(panel(c)) ? 'Answered' : 'Open file'; };
+    for (const card of cards) card.addEventListener('click', () => {
+      for (const c of cards) { c.setAttribute('aria-expanded', c === card); panel(c).hidden = c !== card; label(c); }
+      const title = panel(card).querySelector('h2'); title.focus({ preventScroll: true }); title.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    files.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = new FormData(files), status = document.getElementById('files-status'), button = files.querySelector('.btn-primary'), out = {};
+      for (const [k, v] of f) {
+        const [group, id] = k.split('.');
+        if (!id || !v) continue;
+        const to = out[group] ||= {};
+        if (files.querySelector(`[data-any="${k}"]`)) (to[id] ||= []).push(v); else to[id] = v;
+      }
+      const { chart = {}, ...answers } = out;
+      button.disabled = true; status.textContent = 'Sending…'; status.className = 'form-status';
+      try {
+        await api('files', { chart, files: answers, consent: f.has('consent'), adult: f.has('adult'), website: f.get('website') });
+        files.hidden = true;
+        const done = document.getElementById('files-done'); done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
+      } catch (err) { button.disabled = false; status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
+    });
+  }
 
   // ---------- unsubscribe ----------
   const leave = document.getElementById('leave-button');
