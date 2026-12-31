@@ -153,3 +153,10 @@
 .quiz-result strong { color: var(--text); }
 .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
 .quiz-again { border: 0; background: none; font: inherit; cursor: pointer; }
+.gates-2027 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.gates-2027 li { padding: 22px; border: 1px solid var(--line-strong); border-radius: 22px; background: #101216; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.gates-2027 strong { display: block; color: var(--text); font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+.gates-2027 span { display: block; margin: 6px 0 12px; color: var(--green); font-size: 14px; font-weight: 700; }
+#quiz-after .lead strong { color: var(--text); }
+@media (max-width: 1000px) { .gates-2027 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gates-2027 { grid-template-columns: 1fr; } }
