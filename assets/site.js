@@ -17,7 +17,7 @@
     const button = el('button', { className: 'btn ' + (box.dataset.quiet !== undefined ? 'btn-secondary' : 'btn-primary') }, box.dataset.button || 'Join the waitlist'), status = el('p', { className: 'form-status' });
     status.setAttribute('role', 'status');
     const form = el('form', { className: 'signup' }, el('label', { htmlFor: id }, 'Your email'), el('div', { className: 'signup-row' }, email, button), hidden,
-      el('p', { className: 'price-fine' }, "I'll only email you about this. You can take yourself off any time."), status);
+      el('p', { className: 'price-fine' }, "This adds you to the Manifestor Anonymous email list. I'll email you about this and anything else I'm up to. Unsubscribe any time."), status);
     form.addEventListener('submit', async e => {
       e.preventDefault(); button.disabled = true; status.textContent = 'Adding you…'; status.className = 'form-status';
       try { await api('waitlist', { email: email.value, topic: box.dataset.waitlist, website: trap.value }); form.replaceChildren(status); status.textContent = box.dataset.done || "You're on the list. I'll email you when it opens."; status.className = 'form-status is-done'; }
@@ -55,11 +55,11 @@
     } catch (err) { button.disabled = false; status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
   });
 
-  // ---------- take me off a waitlist ----------
+  // ---------- unsubscribe ----------
   const leave = document.getElementById('leave-button');
   if (leave) leave.addEventListener('click', async () => {
     const status = document.getElementById('leave-status');
-    try { await api('leave', { code: new URLSearchParams(location.search).get('c') || '' }); leave.hidden = true; status.textContent = "Done. You're off the list."; status.className = 'form-status is-done'; }
+    try { await api('leave', { code: new URLSearchParams(location.search).get('c') || '' }); leave.hidden = true; status.textContent = "Done. You're unsubscribed."; status.className = 'form-status is-done'; }
     catch (err) { status.textContent = err.message || FAIL; status.className = 'form-status is-bad'; }
   });
 })();

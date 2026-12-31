@@ -90,7 +90,7 @@
 .exp-card > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: bottom; }
 .exp-card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
 .exp-card .status-tag { margin: 0 0 6px; }
-.simple-page .exp-card h2 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
+.simple-page .exp-card h3 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
 .exp-card p:not(.status-tag) { margin: 8px 0 20px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .simple-page .exp-card .btn { width: 100%; margin: 0; padding-inline: 12px; }
 .exp-card-body > .btn, .card-join { margin-top: auto !important; }
@@ -102,3 +102,7 @@
 .exp-card .signup p:not(.form-status) { margin: 10px 0 0; font-size: 14px; }
 @media (max-width: 1100px) { .exp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .exp-cards { grid-template-columns: 1fr; } }
+.exp-cards.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exp-card .text-link { margin: 0 0 12px; padding: 0; align-self: flex-start; }
+.exp-card .text-link + .card-join, .exp-card .text-link ~ .btn { margin-top: auto !important; }
+@media (max-width: 800px) { .exp-cards.is-three { grid-template-columns: 1fr; } }
