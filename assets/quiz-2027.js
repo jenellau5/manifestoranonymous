@@ -12,8 +12,8 @@
     { fire: true, q: 'Someone wants you to explain yourself. You:', a: ["Can't. I'm busy doing it.", 'Already told them. That was the explanation.', 'Go quiet. They get nothing.', 'Ask who put them in charge.'] },
     { q: 'What happens to your chart in 2027?', a: ["Nothing. You're still a Manifestor and you still inform.", 'You turn into a new Type', 'Your Authority switches off', 'You need a new chart'],
       why: "Your chart comes from when you were born, so it doesn't change. Your Type, your Strategy and your Authority stay the same." },
-    { q: 'The new cycle has the 34-20 channel in it. Which Manifestors have that whole channel?', a: ['None of us', 'All of us', 'Only Emotional Manifestors', 'Only Ego Manifestors'],
-      why: "Gate 34 is in the Sacral. If you had the whole channel, your Sacral would be defined and you wouldn't be a Manifestor. You can still have one of the two gates." },
+    { q: 'The new cycle is described as busy. Everybody doing their own thing, right now. How does that fit Manifestors?', a: ["We start things, but we're not built to stay busy", 'Perfectly. We never get tired', "It doesn't. We wait to be invited", 'We have to turn into Generators'],
+      why: "We work in bursts. We start something, and then we need rest. In Human Design, the energy to keep going all day comes from the Sacral, and Manifestors don't have a defined one. So start your thing, tell people, and rest. You don't have to keep up." },
     { fire: true, q: 'What are you most ready to leave behind?', a: ['Waiting for somebody to say go.', 'Watering down what I say so nobody gets upset.', "Living on everybody else's schedule.", 'Every deal I only agreed to so there would be peace.'] },
   ];
   const FIRE = ['match', 'smoke', 'ember', 'wild'];
