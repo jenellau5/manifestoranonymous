@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#050608">
+  <meta name="apple-mobile-web-app-title" content="MA Story">
+  <title>MA Story</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="apple-touch-icon" href="images/MA%20favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #050608; color: #f5f7fb; font: 16px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { display: flex; flex-direction: column; gap: 12px; max-width: 460px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+    h1 span { color: rgba(245,247,251,.6); }
+    canvas, video { display: block; width: auto; max-width: 100%; height: min(58vh, 640px); height: min(58dvh, 640px); aspect-ratio: 9/16; margin: 0 auto; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #000; }
+    label { font-size: 14px; font-weight: 700; }
+    input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; background: #101216; color: inherit; font: inherit; font-weight: 400; }
+    button { width: 100%; min-height: 56px; padding: 12px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: #16191e; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+    button.main { border-color: #39ff88; background: #39ff88; color: #05130a; }
+    #finish { border-color: #ff5470; color: #ff8a9d; }
+    :focus-visible { outline: 2px solid #39ff88; outline-offset: 3px; }
+    .talk { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    #timer { font-size: 34px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    #timer.over { color: #ffd166; }
+    #hint { color: rgba(245,247,251,.7); font-size: 15px; }
+    #status { min-height: 1.4em; margin: 0; color: #39ff88; font-size: 15px; text-align: center; }
+    #status.bad { color: #ff8a9d; }
+    .pair { display: flex; gap: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Talk. <span>This makes the story.</span></h1>
+  <canvas id="preview" width="1080" height="1920" role="img" aria-label="How your story looks"></canvas>
+  <video id="video" controls playsinline hidden></video>
+  <label data-on="ready done">Words on top (you can leave this empty) <input id="words" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+  <div class="talk" data-on="talking" hidden><div id="timer" role="timer">0:00</div><div id="hint">Just talk.</div></div>
+  <p id="status" role="status"></p>
+  <button class="main" id="record">Start talking</button>
+  <button class="main" id="retry" hidden>Make the story</button>
+  <button id="finish" data-on="talking" hidden>Finish</button>
+  <button class="main" id="share" data-on="done" hidden>Share to Instagram</button>
+  <div class="pair"><button id="save" data-on="done" hidden>Save</button><button id="again" hidden>Start over</button></div>
+</main>
+<script src="assets/story.js?v=1"></script>
+</body>
+</html>
