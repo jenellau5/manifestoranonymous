@@ -207,6 +207,10 @@ function go(next) {
   state = next; document.body.dataset.state = next;
   for (const b of document.querySelectorAll('[data-on]')) b.hidden = !b.dataset.on.split(' ').includes(next);
   $('again').hidden = !(next === 'done' || next === 'ready' && audio); $('retry').hidden = !(next === 'ready' && audio); $('record').hidden = !(next === 'ready' && !audio);
+  const script = $('script').value.trim();
+  document.body.toggleAttribute('data-script', !!script);
+  $('read').hidden = !(next === 'talking' && script);
+  if (next === 'talking') { $('read').textContent = script; $('read').scrollTop = 0; scrollTo(0, 0); }
   $('words').disabled = next === 'talking' || next === 'making';
 }
 async function record() {
@@ -259,6 +263,9 @@ $('retry').onclick = () => { ctx ??= new AudioContext(); ctx.resume(); make(); }
 $('again').onclick = () => { if (!confirm('Start over? This one goes away unless you saved it.')) return; clear(); audio = null; store('readwrite', s => s.delete('last')).catch(() => {}); go('ready'); say(''); show(); };
 $('share').onclick = async () => { try { await navigator.share({ files: [asFile()] }); } catch (e) { if (e.name !== 'AbortError') say("Sharing didn't open. Press Save, then add it to your story from your photos.", true); } };
 $('save').onclick = () => { const a = Object.assign(document.createElement('a'), { href: url, download: 'manifestor-story.mp4' }); document.body.append(a); a.click(); a.remove(); say('Saved.'); };
+// The script stays on this phone until you clear it.
+try { $('script').value = localStorage.getItem('ma-story-script') || ''; } catch { /* starts empty */ }
+$('script').oninput = () => { try { localStorage.setItem('ma-story-script', $('script').value); } catch { /* not kept */ } };
 $('words').oninput = () => { if (state === 'ready') show(); };
 $('words').onchange = () => { if (state === 'done') { ctx?.resume(); make(); } };
 addEventListener('beforeunload', e => { if (state === 'talking' || state === 'making') e.preventDefault(); });

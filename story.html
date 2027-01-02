@@ -20,6 +20,11 @@
     canvas, video { display: block; width: auto; max-width: 100%; height: min(58vh, 640px); height: min(58dvh, 640px); aspect-ratio: 9/16; margin: 0 auto; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #000; }
     label { font-size: 14px; font-weight: 700; }
     input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; background: #101216; color: inherit; font: inherit; font-weight: 400; }
+    textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; background: #101216; color: inherit; font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
+    #read { flex: 1 1 0; min-height: 200px; overflow: auto; padding: 4px 18px 40px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: #0b0d11; font-size: 23px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-overflow-scrolling: touch; }
+    body[data-state=ready] canvas { height: 38vh; height: 38dvh; }
+    body[data-state=talking][data-script] main { height: 100vh; height: 100dvh; }
+    body[data-state=talking][data-script] canvas { height: 24vh; height: 24dvh; flex: none; }
     button { width: 100%; min-height: 56px; padding: 12px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: #16191e; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
     button.main { border-color: #39ff88; background: #39ff88; color: #05130a; }
     #finish { border-color: #ff5470; color: #ff8a9d; }
@@ -39,6 +44,8 @@
   <canvas id="preview" width="1080" height="1920" role="img" aria-label="How your story looks"></canvas>
   <video id="video" controls playsinline hidden></video>
   <label data-on="ready done">Words on top (you can leave this empty) <input id="words" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+  <label data-on="ready">Your script (only you see it) <textarea id="script" rows="4" autocomplete="off" placeholder="Type or paste what you want to say, or leave it empty."></textarea></label>
+  <div id="read" tabindex="0" role="region" aria-label="Your script" hidden></div>
   <div class="talk" data-on="talking" hidden><div id="timer" role="timer">0:00</div><div id="hint">Just talk.</div></div>
   <p id="status" role="status"></p>
   <button class="main" id="record">Start talking</button>
@@ -47,6 +54,6 @@
   <button class="main" id="share" data-on="done" hidden>Share to Instagram</button>
   <div class="pair"><button id="save" data-on="done" hidden>Save</button><button id="again" hidden>Start over</button></div>
 </main>
-<script src="assets/story.js?v=1"></script>
+<script src="assets/story.js?v=2"></script>
 </body>
 </html>
