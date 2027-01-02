@@ -129,9 +129,10 @@ function mp4(video, sound) {
 
 
 /* ---------- make the video ---------- */
+// A.config says AAC-LC, 48000 Hz, one channel. It's written by hand because Safari hands back the wrong bytes, which makes a silent video (webkit.org/b/302253).
 async function encode(words, sound, progress) {
   let failed = null; const error = e => { failed ??= e; };
-  const V = { data: [], keys: [], config: null }, A = { data: [], config: null }; let last = -1;
+  const V = { data: [], keys: [], config: null }, A = { data: [], config: new Uint8Array([0x11, 0x88]) }; let last = -1;
   const bytes = c => { const b = new Uint8Array(c.byteLength); c.copyTo(b); return b; };
   const ve = new VideoEncoder({ error, output: (c, m) => {
     if (m?.decoderConfig?.description && !V.config) V.config = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description);
@@ -139,7 +140,6 @@ async function encode(words, sound, progress) {
     V.data.push(bytes(c)); if (c.type === 'key') V.keys.push(V.data.length);
   } });
   const ae = new AudioEncoder({ error, output: (c, m) => {
-    if (m?.decoderConfig?.description && !A.config) A.config = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description);
     A.data.push(bytes(c));
   } });
   try {
@@ -161,7 +161,7 @@ async function encode(words, sound, progress) {
     }
     await Promise.all([ve.flush(), ae.flush()]);
     if (failed) throw failed;
-    if (V.data.length !== frames || !V.config || !A.config) throw new Error('incomplete video');
+    if (V.data.length !== frames || !V.config || !A.data.length) throw new Error('incomplete video');
     return mp4(V, A);
   } finally { for (const e of [ve, ae]) if (e.state !== 'closed') e.close(); }
 }
@@ -177,6 +177,8 @@ async function film(words, sound, progress) {
   const r = new MediaRecorder(new MediaStream([...canvas.captureStream(FPS).getVideoTracks(), ...out.stream.getAudioTracks()]), { mimeType: type, videoBitsPerSecond: 5e6, audioBitsPerSecond: 128000 }), parts = [];
   r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
   await ctx.resume();
+  // let the picture start flowing first, or the video can come out as sound only
+  for (let i = 0; i < 20; i++) { drawFrame(g, i / FPS - 1, level, words); await new Promise(ok => setTimeout(ok, 33)); }
   return new Promise((ok, no) => {
     let on = true; const from = ctx.currentTime;
     const stop = () => { if (on) { on = false; document.removeEventListener('visibilitychange', away); src.stop(); if (r.state !== 'inactive') r.stop(); } };
@@ -187,6 +189,18 @@ async function film(words, sound, progress) {
     const go = () => { if (!on) return; const t = ctx.currentTime - from; if (t > sound.length + END) return stop(); drawFrame(g, t, level, words); progress(t / sound.length); requestAnimationFrame(go); };
     go();
   });
+}
+// both answer true, false, or null when this browser can't tell
+async function hasPicture(blob) {
+  const v = document.createElement('video'), u = URL.createObjectURL(blob); v.muted = v.playsInline = true; v.preload = 'metadata';
+  try { return await new Promise(ok => { v.onloadedmetadata = () => ok(v.videoWidth > 0); v.onerror = () => ok(false); setTimeout(() => ok(null), 6000); v.src = u; v.load(); }); } finally { v.removeAttribute('src'); URL.revokeObjectURL(u); }
+}
+async function hasSound(blob) {
+  try {
+    const d = (await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await blob.arrayBuffer())).getChannelData(0); let top = 0;
+    for (let i = 0; i < d.length; i += 7) top = Math.max(top, Math.abs(d[i]));
+    return top > .02;
+  } catch { return null; }
 }
 const fast = async () => {
   try {
@@ -201,12 +215,16 @@ db.catch(() => {});
 const store = async (mode, fn) => { const tx = (await db).transaction('takes', mode), q = fn(tx.objectStore('takes')); return new Promise((ok, no) => { tx.oncomplete = () => ok(q.result); tx.onerror = tx.onabort = () => no(tx.error); }); };
 const keep = blob => store('readwrite', s => s.put(blob, 'last')).catch(() => {});
 
-/* ---------- screens: ready, talking, making, done ---------- */
-let state = 'ready', audio = null, video = null, url = '', ctx = null, rec = null, wake = null;
+/* ---------- screens: ready, talking, review, making, done ---------- */
+let state = 'ready', audio = null, video = null, url = '', ctx = null, rec = null, wake = null, heard = '';
+// iPhones keep the sound off or very quiet after recording unless the page says it's playing now
+const mode = type => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* not needed here */ } };
+// call this straight from a tap, or iPhones keep the sound switched off
+const wakeSound = () => { ctx?.close().catch(() => {}); mode('playback'); ctx = new AudioContext(); ctx.resume(); };
 function go(next) {
   state = next; document.body.dataset.state = next;
   for (const b of document.querySelectorAll('[data-on]')) b.hidden = !b.dataset.on.split(' ').includes(next);
-  $('again').hidden = !(next === 'done' || next === 'ready' && audio); $('retry').hidden = !(next === 'ready' && audio); $('record').hidden = !(next === 'ready' && !audio);
+  if (next === 'review') { if (heard) URL.revokeObjectURL(heard); $('listen').src = heard = URL.createObjectURL(audio); } else $('listen').pause();
   const script = $('script').value.trim();
   document.body.toggleAttribute('data-script', !!script);
   $('read').hidden = !(next === 'talking' && script);
@@ -215,14 +233,14 @@ function go(next) {
 }
 async function record() {
   if (!TYPE) return say("This browser can't record. Open this page in Safari or Chrome.", true);
-  let stream; ctx ??= new AudioContext(); ctx.resume();
+  let stream; $('listen').pause(); ctx?.close().catch(() => {}); mode('play-and-record'); ctx = new AudioContext(); ctx.resume();
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: true, autoGainControl: true, echoCancellation: false } }); }
   catch { return say("The microphone is blocked. Allow it for this page, then try again. If you opened this inside Instagram, open it in Safari or Chrome.", true); }
   clear(); audio = null; const chunks = [], env = [], start = performance.now(); let saved = 0;
   const secs = () => (performance.now() - start) / 1000, blob = () => new Blob(chunks, { type: TYPE.split(';')[0] });
   rec = new MediaRecorder(stream, { mimeType: TYPE, audioBitsPerSecond: 128000 });
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); if (rec.state === 'recording' && secs() - saved > 8) { saved = secs(); keep(blob()); } };
-  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); mic.disconnect(); wake?.release(); wake = null; audio = blob(); keep(audio); make(); };
+  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); mic.disconnect(); wake?.release(); wake = null; audio = blob(); mode('playback'); if (!audio.size) { audio = null; go('ready'); show(); return say('Nothing was recorded. Try again.', true); } keep(audio); go('review'); show(); say('Listen to it first. Nothing is made yet.'); };
   stream.getTracks()[0].onended = () => { if (rec.state !== 'inactive') rec.stop(); };
   const mic = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(), data = new Uint8Array(an.fftSize = 1024); mic.connect(an);
   rec.start(1000); go('talking'); say('');
@@ -241,8 +259,8 @@ async function make() {
   go('making'); say('Getting your recording ready.');
   try {
     await art.decode(); await Promise.race([document.fonts.load('800 60px Inter'), new Promise(ok => setTimeout(ok, 3000))]).catch(() => {}); layouts.clear();
-    const sound = await prepare(audio), quick = await fast(), pct = f => say(`Making your story: ${Math.min(99, Math.round(f * 100))}%. Keep this page open.`);
-    try { if (!quick) throw 0; video = await encode(words(), sound, pct); } catch (e) { if (e) console.error(e); wake = await navigator.wakeLock?.request('screen').catch(() => null); video = await film(words(), sound, pct); wake?.release(); wake = null; }
+    const sound = await prepare(audio), took = async v => { if (await hasSound(v) === false) throw new Error('silent'); return v; }, quick = await fast(), pct = f => say(`Making your story: ${Math.min(99, Math.round(f * 100))}%. Keep this page open.`);
+    try { if (!quick) throw 0; video = await took(await encode(words(), sound, pct)); if (await hasSound(video) === null) throw new Error('unreadable sound'); } catch (e) { if (e) console.error(e); wake = await navigator.wakeLock?.request('screen').catch(() => null); video = await film(words(), sound, pct); if (await hasPicture(video) === false) video = await film(words(), sound, pct); await took(video); wake?.release(); wake = null; }
     clear(true); url = URL.createObjectURL(video); $('video').src = url;
     await new Promise((ok, no) => { $('video').onloadedmetadata = ok; $('video').onerror = () => no(new Error('bad video')); setTimeout(ok, 8000); $('video').load(); });
     if ($('video').readyState && !$('video').videoWidth) throw new Error('no picture');
@@ -251,25 +269,23 @@ async function make() {
     say('Your story is ready.');
   } catch (e) {
     console.error(e);
-    if (e.message === 'quiet') audio = null;
-    go('ready'); show();
-    say(e.message === 'quiet' ? "I couldn't hear anything. Check your microphone and try again." : e.message === 'old phone' ? "This phone's browser can't make videos. Update your phone and try again. Your recording is safe." : "The video didn't finish. Your recording is safe, so press the button to try again.", true);
+    go('review'); show();
+    say(e.message === 'quiet' ? "I couldn't hear anything in this one. Record it again and hold your phone closer." : e.message === 'silent' ? "The sound didn't make it into the video, so I didn't keep it. Your recording is safe. Press Make the story to try again." : e.message === 'old phone' ? "This phone's browser can't make videos. Update your phone and try again. Your recording is safe." : "The video didn't finish. Your recording is safe, so press the button to try again.", true);
   }
 }
 const asFile = () => new File([video], 'manifestor-story.mp4', { type: 'video/mp4' });
 function clear(keepVideo) { if (url) URL.revokeObjectURL(url); url = ''; if (!keepVideo) video = null; $('video').hidden = true; $('video').removeAttribute('src'); $('preview').hidden = false; }
-$('record').onclick = record; $('finish').onclick = () => rec.stop();
-$('retry').onclick = () => { ctx ??= new AudioContext(); ctx.resume(); make(); };
-$('again').onclick = () => { if (!confirm('Start over? This one goes away unless you saved it.')) return; clear(); audio = null; store('readwrite', s => s.delete('last')).catch(() => {}); go('ready'); say(''); show(); };
+$('record').onclick = $('redo').onclick = record; $('finish').onclick = () => rec.stop();
+$('make').onclick = () => { wakeSound(); make(); };
+$('back').onclick = () => { clear(); go('review'); show(); say('Your recording is still here.'); };
 $('share').onclick = async () => { try { await navigator.share({ files: [asFile()] }); } catch (e) { if (e.name !== 'AbortError') say("Sharing didn't open. Press Save, then add it to your story from your photos.", true); } };
 $('save').onclick = () => { const a = Object.assign(document.createElement('a'), { href: url, download: 'manifestor-story.mp4' }); document.body.append(a); a.click(); a.remove(); say('Saved.'); };
 // The script stays on this phone until you clear it.
 try { $('script').value = localStorage.getItem('ma-story-script') || ''; } catch { /* starts empty */ }
 $('script').oninput = () => { try { localStorage.setItem('ma-story-script', $('script').value); } catch { /* not kept */ } };
-$('words').oninput = () => { if (state === 'ready') show(); };
-$('words').onchange = () => { if (state === 'done') { ctx?.resume(); make(); } };
+$('words').oninput = () => { if (state === 'ready' || state === 'review') show(); };
 addEventListener('beforeunload', e => { if (state === 'talking' || state === 'making') e.preventDefault(); });
 go('ready');
-art.decode().then(() => document.fonts.load('800 60px Inter').catch(() => {})).then(() => { layouts.clear(); if (state === 'ready') show(); });
-store('readonly', s => s.get('last')).then(b => { if (b && state === 'ready' && !audio) { audio = b; go('ready'); say('Your last recording is still here.'); } }).catch(() => {});
+art.decode().then(() => document.fonts.load('800 60px Inter').catch(() => {})).then(() => { layouts.clear(); if (state === 'ready' || state === 'review') show(); });
+store('readonly', s => s.get('last')).then(b => { if (b && state === 'ready' && !audio) { audio = b; go('review'); show(); say('Your last recording is still here.'); } }).catch(() => {});
 })();
